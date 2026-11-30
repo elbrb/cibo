@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="La Dispensa">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIkxhIERpc3BlbnNhIiwgInNob3J0X25hbWUiOiAiRGlzcGVuc2EiLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI0YyRjRFQyIsICJ0aGVtZV9jb2xvciI6ICIjMUI0RDNFIiwgInN0YXJ0X3VybCI6ICIuLyIsICJpY29ucyI6IFt7InNyYyI6ICJkYXRhOmltYWdlL3BuZztiYXNlNjQsaVZCT1J3MEtHZ29BQUFBTlNVaEVVZ0FBQUxRQUFBQzBDQUlBQUFDeXI1RmxBQUFSV0VsRVFWUjQydTJkZVpBYzFYbkF2Kys5MTkzVDB6MnpsdzZFN3NNU3B5c1lZeW80cVpoZ3g1YTVESlpkbEtPU0tVamhnRzBJQWNmZ2tBdVhiWUxMVHZCVnhKUVRJNXNDbStLeUtMQXFDVUtBSUpqREFtUjByTkM1V2ttcjFSNnpjL1QxM3BjL1JoSVNXdTNac3pzanZsL3RINUttWjFiOStqZnZmZTk3RnhhSzNjQXdneUc0Q0JpV2cyRTVHSmFEWVRrWWxvTmhPUmlXZzJFNUdKYURZVGtZaHVWZ1dBNkc1V0JZRG9ibFlGZ09odVZnV0E2RzVXQllEb1poT1JpV2cyRTVHSmFEWVRrWWxvTmhPUmlXZzJFNUdKYURZVmdPaHVWZ1dBNkc1V0FtQWpXaHY0MklpSUJvK0NzUlVNaGhQc3FZaGloaUZBSVFoN29WWTBaV0pvaUlRMzlVQThwQlJNYWdFR2pad3JKUWlKRzhSVmZLSnl3eUlsU1d6TGdBVlA5dW1DaWtLQnppb1VyUFJ5R0h2eGN5Sms0b2pranJZWVZyRERsSWEySGJNcE0xVVJEdDN4ZDJkaVM5UFNERWljc0N3UmgwblB5NTU2TlNnL2hCaEpZVmRlMHZ2clVlbGFwclB4QXBpdDFGaTkxNUN5bU9CbitjUXZULzN3dTZ2eGVrR3JwTVpDN25uRHJiUG1XRzh2SW1xcGdncUxVaXRaVERHRUJVK1phb2U5L0JYNjNzVy9kY3NIdEhVdWluT0I2bVFPUFltakwxckFlZVVIYWVrdVE5OTA5a3BPT1dObTFvLzdzdkt6OVh6NDBMU2hYM0hwejd0OS93bDV3ZGh3RktPWWpvVXU2NTk1NkI5YStJckFkRDNndEtKWDNmbVRrN2YrNzVVeTliNXM1ZG1GU0tsTVREdEw5MUtBY1pMWndNRU94ZCtSOWRqendVN3RtRmxvVzJJNXdNWnJMRHlxSDgzSkRmQ1VKbHFYeVQ4dXBjRGtsR28rME1YYjFKejFQNUp1RU9LUWNDRVZFY2w3ZHNLbTFZMy8za28yMUxMei8xNmkvSlhGNlhpb05vVjdkeWtOSFM5ZUx1cnUzZitjZSs1OWRJejFmTkxZZENVU0lpUFl3Y1JnLy95SWxJNnhGZE9abDJBR2s5YkxCSnhsVHZCWWE5RnhUQ2RUR2JOV0c0ZCtWOWhWZGVtbi9IdDdLbm5ha0hDclh3UTlUQURDTWNOOXpYdWVtcjEvUy91TlpxbTRLV1JWckRDR055WnNqU0JXTklheERDYXB0UzJkYSs2U3ZYRk5lL3F2d2NhVjMzY2hDaGxKVEUyLzdwYThHTzdhcWxqWktFbmFoSkJ6QkpwSjh6UWVXZGY3Z2wzTmNwbkF5a1hZbUsxS3NObWZYMjNIdlB3UHJYVkhQTE1MRW5NODdTVGhLWnpVWmQrM2ZjZlNjaVV0bzlGNUdxelVhNDJmS1dqUWVlZUZqbG15aEorUGxOZ0I4cTM5Uy83dG0rRjlZb0wrWEdKZFdhdzVCUTF2NWYvMUtYU3lobERUTVFSQk9aS0J4L3RtT1lvaGpudlJDaHN2Yjk2aGNtREVhVVlKd0VPWWlFNDRUN092cldyWlZaYit3S0U2RlNjVzlQZktBTDVXQkpNRU9JS3RpNW5iU3VmMFVRTWRpeGphcENEeGFmNllGQ3RLOFRsVFhteUl5TWthNWIzTEMrdVBFdDZXWlQ3TDZKRkNNa1lUdmxMWnVTdmg1VWFwenBBVk11ZFQvNXFMQ3laSTdwQ2xienJjbEE3OEhmcnBKT2h1bzcxQ1ZqcE9mM3JWdGIyYjVWK2o0bDhURnRjQndydDZubm1kVmhaNGV3blhHRjdVSlFGSlUydklIU1NqSDhUN1BtUUpTVmQ5cE5ISS96QzAxYXkxeit3T01QZC8vMlVhdHBPbHJXMGNNUUl1UHV1dWRmSzl2YWhldENuWSs5RWFGVWVxQi81M2Z2TkpWQU5iVWNLUm1VeW02Wlhuano1VDMzL1VpNExwRVpmeDFWMmJvNWhjK3BWVUFLRkhaMllFcFZQVnJXOW0vZHNldEgzNDY2OWdNaUNrRmtpaHZlMkh6emw3cFhQU0p6K1ZyMDdHdVNEL1Q4Z2RkL3QrbUdGWDNyMWxJY2dSQW9SRkxvMi92Z2ZWdHV1ZDVVS29PM25xT3N0bEhLY045ZUU0Y3BoaDBxL1ZBeHJjOFJBaEgzM3YvVDdsV1AyS2ZNUkNGTUdBUzdkMUljeWZvZVVobTBjU2x2M2RKKzYvV1oyWE9sbHdPZzZFQlh0SCt2eUhwb1dXa1dHalR1Zkk3UjM2cHFhalpCVUc3ZkJFQ0FRamlPc08wR011UGRyTEhyQWtEWXVZZU1CZ0JVbG1wcXB2ck9HcXQ2TDFhdFFVcFJqWEFQRGMwMFpyN1ZHQUJBMno3VTdCTFZmN09vR2lKVmZQSWs0QnZxWG5nT0tjTnlNQ3dIdzNJd0RTVkhkWENwSDhWd28weE1yUjVrQVVXUzZtaFRlbU1yQUFqUVJLYjZCMmFpZThvQWVUSXExYjRRTnlzTXk4R3dIQXpMd2JBY0RNdkJzQndNdksvMzV6QUErbkJDaklHSnpYT1llcGFEQUxKRXpVU3ljV2RkUU1NdWdDTnk2M1ltR0NIWVFNOVp6b3Naejh0NHBoRW1lSjQwb0JDQmdRVzIrMVdpSkwwTXRVcXgyckFBWHJDYy84eDRyVTVXc3h3VEdUa0tNYURoaiszTVRmVWNjMVNibFNZaXpjM0tSTXBCSkluOE9wOWdYQTFJcXovTUJHN01BTG9HQVNsM1pSbVdnMkU1R0phREFWNjMwbERKaHNNYmJSQ2RKQWxpbGlPTjZoY0JBQklEc1VZQVVJSXNVZDFKaE9WNGY5Y1dBcUdZb0RFNHhkWFQzQVFCdWdQUlZaRUE0RnZVMExVSXl6R3U3WndNUVNFU0g1NGFYcldvZEhacjFPb1lST2dMeGFZKzYrRnQzdk9kanF0SWlVYXRRbFRqUEFrVVFoemVaZDhjVjdFam52alZvZDg3NXFZa05vaEF0LzFSMzFXTFNyYWtRR05pa0FoYUhIUGh6TXJIVGcxVzdjeCtkMzIrbkFoSFVpUDZvUnFrVWNjd2pzdEJRRUFaMjg0NnJqbHFDeHNoUkNVTWdqQUNBRXNwMzNYTlVZbGtnUmdsY2FrU0FKQnQyVjdtbVBlT3VUWFJCQWgwMS9tOVMrZFV1Z05SMFNqdzBJaFhRbENJQkFBc1cxQ2E0eWMzcldzdHg4SnFRRDlVUTVoUmljSlpVNmRmZStsblBOZDlZUFZUdjkreTJjdGtxZ1lJSVVxVjh1bHo1eTlmZW9udnVvOCsrOHl6djMvVnk3alZPUU1DTVlpaVU5cmFybDN4bVdZLy8rQi9QLzNLeHJlUHZIYzhEVW81d244K3IrOVRjeXI3SzhJUzcxVkhJZ0JBVjBWOGVHcjR6Zk42LzJaZG0rS2FveGF0U1pRazA1cGJILzdXM1l0bUx3UklsbDM0OGMvZWZ1dnJXelptTXk0Q0ZNcWxQL25nT1EvOHk3ZnpYZzdJTFAvVUpWLy84Yi9mKzlqRHpYN09rSW0xYnM3bEhycnpyak1XbkE0UWYvNml2L2pjMzMvdHBRMXZlcTQ3NXZaRkl2Ukg0dE56eTU5YlVPb08zbXZHMFZnQ0RnYmlvbG5CWDM2ZytMTk51UmJIYU9Ja1dIcElJWXFWOHNVZi9kTkZzeGQwOTNaMTkvWGt2UHdYUHJrMGlHS0JhSWhzWmQyKzRwcGNObnV3cjZlbjBGOEpLcmQrWWNXOEdhY0dVYVNFS3BiTG56ei9nak1XTE83dTNkL2QxK05tM09WTEw0NlNHTWZSb01RR1dqUDYrak1HQW8wQ2gvMy9ReUVTVjU5V1hKQ1BBNDNJR2RMVXlUZ09rWlpTS2ltSnRHUGJBaEVBRXEyYi9keXNhZE9DTUxTVXNwU0s0amp2ZWJPbW5oTEZjWFVQSGRkeGlMU1NVa2xGUmp1V0xWQ01KdzR0eGVLaW1jR2lwaEU5YkFTSURFeDM5U1Z6SzVVUnlNUnl3T2kzUnFZam14UWk0dEVSZ3lGS3REN21WV01TblJ6NWx5SGVDMlBhbWNlVzlJbFpsZGlNdEJxUUNKVUVMNXdaNUMyakNaRGxTRDNYTk5SZmozMU1XRDBvYjJUdkhXMGNHaGljNCtzelcrSWdHV2sxZ0FDaHh2bTUrUFNXdUpKZ0F6VXRQUEEydXNLS05DNXBpWm9jbmREbzVrQzVpczVxalVaZTM3QWNqWWNobU9kcmlXTnBqK2I1RFJhUnNoeWptNDBua0daNXNTRWNiYk9ZRUo3cUpZNW9wRFViTE1lb3d3N1BHc3Z6SlFMWElvR05OQTdIY295bFphbVAzYWRaanZwanpGbE8zV2pEOXl6SEtNZmJETzRwV1JKcDFDdStCTzB0cWFpaDhtQXN4NmhqanQwbE9ZYVdCUkU2U3BMSFZrN20zb29sYUhPZlZVN0VxSHF6Q0JBYmZMdlhra2dja0U3RWFPMFJobjQxeFpTa0ljaEkydFp2dlZOUUk1Ky9Rd0MycEwxbHVhSEhkaFYzWldzLzFCTEY4WkdmNHkrSWsrVElxMG1xUzdvbHdrQ016M1ptSERuU3Ayd0lYRWt2N25PNkt0SVNqUlNUcWtiY2lzSjFuSmxUcHpYbmNsRWNleG4zK0ZIV3FjM05NNmRPeTN1ZWJWbE5ubi8wdDVYR3ZSallWYlI2dDd2OEF5VmJqTWdQZ1JCb2ZISm4xaElOMXBsVmpiTEZ3T0hwRWJKVUxsMTA3a2RlL09uUEVRK2RMK3RZZHB3Y0d0RkN4RGhKZm5qTGJjYVk2Z1ZLeWxLNUpLWFV4bFFuaUl4elZEWWphVnZCK21XN2QvUFpoZTVBcUNFL0x6SFFsakVQYnZWZU8rQTAyUTAyMlVjMVFnY1NpK1V5MEtHVU5RRW9LVzMxN3J5NzQrZDB1YlpUSFg1RkFIUE1Oa05ZTEpmSDJleHJBdDh5S3pmN0g1MGVmbWhxMkJ1ZWNESllRdUJiOUU1Qi9XUkQzbFhHY0JJczdjT3ZUTWEyWC83RFcvM0Znam9zQkJFbCtsMEdlMzZtK2xLaU5SMHorY004di82MVZDS1BoUENPM3pYdkhGQXRqa25NNEhWR3pxSkNMRzU3dWJVbkZMWm92QVVzb2hIbWtNWkw1c3pMWlQydE5ZNnd0M0xVQmNjY2l5ekVXUXNYRWRBNHV6RFZHTE9qcEc1NGZzcjZicWMxWTQ3dm9iUTRac2VBK3ZMemJSc08ycjVGbW5naGRRM2tTSXlaTzJPR2tHcmNVOGFSakprM1k2YkFGTVpHTllGdlVXZFpYcnUyN1o2MzhrZkxWazJIck56aUwvL2ZxVy8zV3ZsR0N6VWFSZzRpVWtKczI5TXgvdU5DalRFbzVMWTlIZHJvVkpJZm1zQ1ZSQUFQdG5zRE1jckRJNjdWTFB0RDdWNHB4Z2F0TXhvbTV2RGM3TE92djlxK2UwZmU4Nk1rcHVNWVZDbHo3RFdKMXJabEJXSGwwYlhQWkd3bnJlRFFFQWlBdkQzSS9JNmNUUkliZXkyMXFQK010Wkp5b0Z5KzhkL3U3aDNvYjJ0cWMyejdQVC9IUHhqYnN0eGpyMm5KNWJJWjkrcy92dWVOOXVxQ0tKUG1mbHcwdURmRVd6Qk1RT1hodSs3TGIyKzQ5TmFicnIveTh4OWFjcnF0SkIwK0VBb1JwN2UwU2lIb3FHaTBzL3ZBa2FVSjFlVEUxbzVkUDF2MStKclhYOGxuUGQxb0IxcXpIRU8yN3Nia3M5N1dQUjFmK2Q1M212MmNsSklJRUZFYjdXWGNwNzcvd3hsdFU2bzJFSkZsV1RkKy8rNVhOdjdCYzdPSFUySFVYeXdDUXBQbnN4a25ZZnBjRytQYWR0YkpKRHBKaktsMlZoT3RiV1hCWUdNcllSemJWbndrUDVielBBUmdNMDdhc1JWREJLUVJEdzJsSUtKQUZDY1lsWlhWbDQ0c2JXSXQzaWVidDlCUmY2QVRYelBFcXd4UDltRllEb2JsWUZnT2h1VmdXQTZHNVdCWURvYmxZQmlXZzJFNUdKYURZVGtZbG9OaE9SaVdnMkU1R0phRFlUa1lsb05oV0E3bWZTZkhlNWJMRXNERXIwUWtHR1R1TzhzeCtjY0RTaW1QK0VGRUFsRUpTUk43SXJYRVl4Wk1pTU5uQUxJY2s3bFhXTEZTNlM4T0tDa1RyYlhSS0VRWVJRY0wvZW9vWTJxS1JDakdXSXhSSW1rRG1rQWdCQWI3SXlHeHNlc1AwZEN0aVJLaVdDbjk0TmNQV3BiVDdPZThqSnYzMnU1L2V0WEdIZHV6ampNQmNoQ0FRdWdMeGYyYmM3NUZPWnV5aXRvYy9kQldiMWRST1pLSWVNVWJUTjRDYTg5L2JPMmFjaEJjZStrVjJZenoyTm8xSzU5KzBzOW1KMno5b3liSVdmVDQ5dXhBaE1zV2xpMUJUKzdNL21aSDFyZU1KbDRPQ2VtY29EYm0rc1BMWko1NmFkM3FsMThTUW9SUmxQYzhuTmg0a0FBeWlsWjN1UCt6eHhVQWtRSGZva2svQ2EvdTVKaVVaZXlHcU1uemlJQ0FzbzZqSjJOUFJ5TElXVlFWeFIzSHNSdmpxOE1vM1c1YXVqRUhOdms1bXFUMnhaQWhva25jWk1FUUdBS2l5VEdEaVBMWnJKSXFSVDlFaWw4ZEFGbzhaODZrTkM3d2ZqL29BeE9UTEpvMTIxSzJvZnFUUXdpUkpQSFpDeGQ1R1RmZHZlaVprUVVjNHB6RnB3RVpUTys3S1ZJOHBhWVNoa3Ztemw4OGUwNFFSUUs1K3BnNDRqaWUxdHA2M2hsbkJsR1k0aEVpSXNVZHlyWFdlYysvK3VMTG9qZ1Nna2R0SnFyREtlVkF1YnpzWXhjdG1EazdDRU5SaDNJQWdKU3lXQzR0dS9Ealo4eGZXS3lVSmZzeE1kdC94M0ZyVTlOZlhYWmxFSWJwZmlkVGZuNkoxcDdyZnZPNkc2bzlUT1RHcGNaSUlmcExwVytzdUdiUnJObEJGS1JiNENMMS8ydWhWUHJFUnk2NGZjVzEzWDI5aUhqOFNUbE1XbldHVW1wZno4RXZMcjNrdXNzLzIxOGFrRUxXZS9wY1Nkay8wSC96VmN1ak9MN3JGLytWc1cyM21wZ2k0aWVhVmlaVVNoa25TVStoLytwUFgvcTlHMjhwVlNvcGRsTGUvVVdGWWpmVUtHdnA1NTU0YnMzdFAvbkJydjM3L0d6V3NlMURjeS9Za3ZFY2VnZ1FKMG1oVkdyMmM3ZC84WnEvdm1KWk9RaU1NYlZvd1dzbEJ3Qm9ZNXA4di9QQWdaOC85WnNIVmovVjBkVkZSRXBLS1NVQWNhb01SamQ2ZzhhWVJDY0VNS1dwK1lvLysvUHJMci95dEhueis0dkY2bjY5TmJHeGRuSUFnRGJhc1d3M2s5Mjl2L1BGdDk1OGJkUGI3YnQzZGZmM0NTRzQvaGhWbldHTXlYdmV3cG16ejFsODJnVm5mM0RKM1BsUkZKYURRRXBadzE5YlV6bXE3WWcySm1QYmJpWURnSEVjQlZIRXZaZ3hGS090TE1keEFDQ013a29ZSUlwYVp4cHJMc2RSQjZBWUlFQWhPSGs2OWpJMHBqcFNNVEhmTGpWaHNaUkV5UTk0dkdVb0pVOFRaSURua0RJc0I4TnlNQ3dIdzNJd0xBY1hBY055TUN3SHczSXdMQWZEY2pBc0I4TnlNQ3dIdzNJd0xBZkRzQndNeThHd0hBekx3YkFjVEYzeC94d0JueFNpN1NjR0FBQUFBRWxGVGtTdVFtQ0MiLCAic2l6ZXMiOiAiMTgweDE4MCIsICJ0eXBlIjogImltYWdlL3BuZyIsICJwdXJwb3NlIjogImFueSJ9XX0=">
+<meta name="theme-color" content="#F2F4EC">
+<title>La Dispensa</title>
+<style>
+:root{
+  --paper:#F2F4EC;
+  --paper-2:#FBFCF7;
+  --ink:#1B2A24;
+  --ink-soft:#5C6B62;
+  --line:#D5DACB;
+  --bottiglia:#1B4D3E;
+  --senape:#D89A26;
+  --pomodoro:#C2402B;
+  --orto:#3E7B4F;
+  --prugna:#7A4B8C;
+  --c-proteine:var(--pomodoro);
+  --c-carbo:var(--senape);
+  --c-verdura:var(--orto);
+  --c-spuntini:var(--prugna);
+  --gelo:#3E7A99;
+  --azzurro:#2E6E8E;
+  --azzurro-bg:#E4F0F6;
+  --azzurro-bg2:#D2E7F1;
+  --azzurro-line:#B6D3E1;
+  --verdolino:#E9F2DC;
+  --verdolino-2:#DCEAC8;
+  --verdolino-line:#C4D9A8;
+  --verdolino-ink:#4C6B38;
+  --gelo-bg:#E7F1F6;
+  --r:14px;
+  --sh:0 1px 0 var(--line), 0 6px 18px -14px rgba(27,42,36,.5);
+  --display:"Avenir Next","Trebuchet MS",system-ui,-apple-system,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:26px 26px;
+  background-position:-1px -1px;
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.45;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--bottiglia);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- intestazione ---------- */
+header{
+  position:sticky;top:0;z-index:30;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 0;
+}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{
+  font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em;margin:0;
+}
+.brand .sub{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+nav{display:flex;gap:4px;margin-top:10px}
+nav button{
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  padding:9px 12px;color:var(--ink-soft);border-bottom:2px solid transparent;
+}
+nav button.on{color:var(--bottiglia);border-bottom-color:var(--bottiglia);font-weight:500}
+nav .badge{
+  display:inline-block;min-width:17px;padding:0 4px;margin-left:5px;border-radius:9px;
+  background:var(--senape);color:#2A1D00;font-size:10px;line-height:16px;text-align:center;font-weight:500;
+}
+main{padding:16px 0 96px}
+.wrap{padding:0 16px;max-width:1100px;margin:0 auto}
+
+/* ---------- barra settimana ---------- */
+.weekbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.weekbar .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-soft)}
+.arrow{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--paper-2);font-size:15px;line-height:1}
+.arrow:active{background:var(--line)}
+
+/* ---------- nastro giorni ---------- */
+.days{
+  display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:2px 16px 14px;margin:0 -16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+}
+.day{
+  flex:0 0 84%;scroll-snap-align:center;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;
+}
+@media(min-width:760px){.day{flex-basis:300px;scroll-snap-align:start}}
+.day.today{border-color:var(--bottiglia);box-shadow:0 0 0 1px var(--bottiglia),0 6px 18px -14px rgba(27,42,36,.5)}
+.day > .dh{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:11px 14px;border-bottom:1px solid var(--line);background:linear-gradient(var(--paper) 0%,var(--paper-2) 100%);
+}
+.dh .name{font-family:var(--display);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.dh .date{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+.day.today .dh .date{color:var(--bottiglia);font-weight:500}
+.meal{padding:9px 14px;border-bottom:1px dashed var(--line)}
+.dsport{
+  display:block;width:100%;text-align:left;padding:7px 14px;border-bottom:1px solid var(--azzurro-line);
+  background:var(--azzurro-bg);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--azzurro);
+}
+.dsport:active{background:var(--azzurro-bg2)}
+.meal:last-child{border-bottom:none}
+.meal .mh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.meal .mn{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+.add{
+  width:24px;height:24px;border-radius:8px;border:1px solid var(--line);background:var(--paper);
+  font-size:15px;line-height:20px;color:var(--bottiglia);flex:0 0 auto;
+}
+.add:active{background:var(--bottiglia);color:var(--paper-2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  padding:4px 5px 4px 9px;border-radius:999px;font-size:12.5px;
+  background:var(--paper);border:1px solid var(--line);
+}
+.chip .dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.chip .cn{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:inherit;padding:0}
+.chip .q{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+.chip .x{width:18px;height:18px;border-radius:50%;font-size:12px;line-height:16px;color:var(--ink-soft);background:var(--line)}
+.empty-slot{font-size:12.5px;color:#9AA79E;margin-top:4px;font-style:italic}
+
+/* ---------- dispensa ---------- */
+.section-h{
+  display:flex;align-items:center;gap:9px;margin:20px 0 9px;
+}
+.section-h .tag{width:10px;height:10px;border-radius:3px}
+.section-h h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0;letter-spacing:-.01em}
+.section-h .count{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-left:auto}
+.grid{display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+
+/* riga alimento — lettura in una passata: posto · nome · quantità · comandi */
+.item{
+  display:flex;align-items:center;gap:10px;
+  background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:12px;padding:9px 10px 9px 9px;box-shadow:var(--sh);
+}
+.item .glass{flex:0 0 auto;margin-right:1px}
+.item.out .glass{opacity:.45}
+.item .txt{flex:1;min-width:0}
+.item .nm{
+  font-weight:600;font-size:15px;letter-spacing:-.01em;word-break:break-word;
+  text-align:left;display:block;width:100%;
+}
+.item .meta{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin-top:1px}
+.item .meta .exp{color:var(--pomodoro);font-weight:500}
+.qbox{flex:0 0 auto;text-align:right;line-height:1.05;padding-right:2px}
+.qbox b{font-family:var(--mono);font-size:19px;font-weight:500;display:block}
+.qbox span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.step{
+  flex:0 0 auto;width:28px;height:28px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);font-size:15px;line-height:1;
+}
+.step:active{background:var(--line)}
+.cart{
+  flex:0 0 auto;width:28px;height:28px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);font-size:13px;line-height:26px;color:var(--ink-soft);
+}
+.cart.on{background:var(--bottiglia);border-color:var(--bottiglia);color:var(--paper-2)}
+
+/* esaurito */
+.item.out{border-left-color:var(--line)!important;background:var(--paper)}
+.item.out .nm{color:var(--ink-soft)}
+.item.out .qbox b{color:var(--pomodoro);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:6px}
+
+/* surgelati: brina, bordo ghiaccio, fiocco */
+.item.frz{
+  background:
+    repeating-linear-gradient(115deg, rgba(91,143,168,.09) 0 2px, transparent 2px 9px),
+    var(--gelo-bg);
+  border-color:#C3D8E2;border-left-color:var(--gelo)!important;
+}
+.item.frz .meta{color:var(--gelo)}
+.item.frz .step,.item.frz .cart{background:#fff;border-color:#C3D8E2}
+.item.frz.out{background:var(--paper);border-left-color:#C3D8E2!important}
+/* frutta e verdura affiancate */
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subcol{min-width:0}
+.subcol-h{
+  font-size:12.5px;font-weight:600;letter-spacing:-.01em;padding:0 0 4px;
+  border-bottom:1px solid var(--line);margin-bottom:5px;
+}
+.subcol-h .n{font-family:var(--mono);font-size:10px;color:var(--ink-soft);font-weight:400}
+.subcol-empty{font-size:12px;color:var(--ink-soft);padding:4px 0}
+.subcol .loc-h{margin:8px 0 4px;letter-spacing:.08em}
+.gridcol{display:grid;gap:6px}
+.gridcol .item{flex-wrap:wrap;padding:8px;gap:6px}
+.gridcol .item .txt{flex:1 1 auto}
+.gridcol .item .nm{font-size:13.5px}
+.gridcol .qbox b{font-size:16px}
+.gridcol .item .step,.gridcol .item .cart{width:26px;height:26px;line-height:24px}
+.section-h .sub-count{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gelo);margin-left:8px}
+
+/* vista griglia compatta — giorni in riga, pasti in colonna */
+.gwrap{border:1.5px solid var(--ink);border-radius:4px;background:var(--paper-2);overflow:hidden}
+.grow{display:grid;grid-template-columns:36px 50px repeat(3,1fr);align-items:stretch}
+.grow + .grow{border-top:1px solid var(--line)}
+.grow.td{background:rgba(27,77,62,.05)}
+.ghead{background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.ghead .gc{
+  height:30px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-soft);border-left:1px solid var(--line);
+}
+.ghead .gc.gcorner{border-left:none}
+.ghead .gc.gsporth{color:var(--azzurro);background:var(--azzurro-bg2)}
+.gdl{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink);background:var(--paper);line-height:1.1;
+}
+.gdl .d{font-size:9px;opacity:.7;margin-top:1px}
+.gdl.td{color:var(--bottiglia);font-weight:600;background:rgba(27,77,62,.1)}
+.gcell{
+  border-left:1px solid var(--line);height:62px;padding:5px 3px;display:flex;
+  flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;overflow:hidden;
+}
+.gcell .gi{
+  display:block;width:100%;font-size:8.5px;line-height:1.2;text-align:center;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;letter-spacing:-.02em;
+}
+.gcell .gi.frz::before{content:"❄ ";color:var(--gelo)}
+.gcell .more{font-family:var(--mono);font-size:8px;color:var(--ink-soft)}
+.gcell .plus{font-size:13px;color:#C3C9BC;line-height:1}
+
+/* colonna attività fisica */
+.gcell.gsp{
+  justify-content:center;gap:1px;background:var(--azzurro-bg);border-left-color:var(--azzurro-line);
+}
+.gcell.gsp .ic{font-size:14px;line-height:1}
+.gcell.gsp .lbl{
+  font-family:var(--mono);font-size:7.5px;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--azzurro);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.gcell.gsp.has{background:var(--azzurro-bg2)}
+.gcell.gsp.has .lbl{font-weight:600}
+.gcell.gsp.rest .lbl{color:#9FB3BE}
+.gcell.gsp .sublbl{
+  font-family:var(--mono);font-size:6.5px;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--azzurro);opacity:.8;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.gcell.gsp .plus{color:#A9C4D2}
+/* riga merende (a scomparsa) */
+.gtool{display:flex;justify-content:flex-end;margin-bottom:8px}
+.chipbtn{
+  padding:7px 13px;border:1px solid var(--verdolino-line);border-radius:999px;
+  background:var(--paper-2);font-size:12.5px;font-weight:500;color:var(--verdolino-ink);
+}
+.chipbtn.on{background:var(--verdolino);border-color:var(--verdolino-line)}
+.grow.gsnack{
+  grid-template-columns:36px 50px repeat(3,1fr);
+  height:12px;align-items:stretch;overflow:hidden;
+  border-top:1px dashed var(--verdolino-line);background:var(--verdolino);
+}
+.gsl-day{background:var(--paper)}
+.gsl-sport{background:var(--azzurro-bg)}
+.grow.gsnack.td .gsl-day{background:rgba(27,77,62,.1)}
+.gsn{
+  height:12px;display:flex;align-items:center;justify-content:center;gap:3px;
+  padding:0 3px;overflow:hidden;white-space:nowrap;line-height:1;
+  border-left:1px solid var(--verdolino-line);
+}
+.gsn.empty{background:transparent;border-left-color:var(--verdolino-line)}
+.gsn.free{background:rgba(232,163,23,.18)}
+.gsn .gi{
+  font-size:7px;font-weight:600;letter-spacing:-.02em;line-height:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;
+}
+.gsn .sep{font-size:6px;color:var(--verdolino-ink);opacity:.5}
+.gsn .slbl{
+  font-family:var(--mono);font-size:6px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--verdolino-ink);opacity:.5;line-height:1;
+}
+.gsn .star{width:8px;height:8px}
+.glegend{
+  display:flex;flex-wrap:wrap;gap:9px;margin-top:10px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);align-items:center;
+}
+.glegend i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.star{vertical-align:-2px}
+.meal.free{background:rgba(232,163,23,.07)}
+.gcell{position:relative}
+.gstar{position:absolute;top:2px;right:3px;line-height:0}
+.gcell.free{background:rgba(232,163,23,.1)}
+.grow.td .gcell.free{background:rgba(232,163,23,.16)}
+.starpick{display:flex;gap:6px;margin-bottom:12px}
+.starpick button{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:9px 6px;
+  border:1px solid var(--line);border-radius:11px;background:var(--paper-2);
+  font-size:12px;font-weight:500;line-height:1.1;text-align:center;
+}
+.starpick button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.unitbox{
+  flex:0 0 54px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:11px;background:var(--paper);
+  font-family:var(--mono);font-size:12px;color:var(--ink-soft);
+}
+.kmquick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kmquick button{
+  padding:6px 11px;border:1px solid var(--azzurro-line);border-radius:999px;
+  background:var(--azzurro-bg);font-family:var(--mono);font-size:12px;color:var(--azzurro);
+}
+.kmquick button:active{background:var(--azzurro);color:#fff}
+.sport-pick{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.sport-pick button{
+  display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line);
+  border-radius:11px;background:var(--paper-2);font-size:13.5px;font-weight:500;
+}
+.sport-pick button.on{background:var(--azzurro);border-color:var(--azzurro);color:#fff}
+
+/* selettore categoria (variabile dominante) */
+.seg{
+  display:flex;gap:3px;padding:3px;margin-bottom:6px;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:13px;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.seg::-webkit-scrollbar{display:none}
+.seg button{
+  flex:1 0 auto;min-width:0;padding:8px 11px 7px;border-radius:10px;text-align:center;
+  color:var(--ink-soft);line-height:1.15;white-space:nowrap;
+}
+.seg button .t{display:block;font-size:12.5px;font-weight:600;letter-spacing:-.01em}
+.seg button .n{display:block;font-family:var(--mono);font-size:10px;margin-top:1px;opacity:.75}
+.seg button.on{color:#fff}
+
+/* sotto-testata reparto dentro la categoria */
+.loc-h{
+  display:flex;align-items:center;gap:7px;margin:11px 0 5px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.loc-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.loc-h .n{font-size:10px;opacity:.8}
+.loc-h.frz{color:var(--gelo)}
+.loc-h.frz::after{background:#C3D8E2}
+
+/* ---------- spesa ---------- */
+.list-row{
+  display:flex;align-items:center;gap:11px;padding:11px 12px;background:var(--paper-2);
+  border:1px solid var(--line);border-radius:12px;margin-bottom:7px;box-shadow:var(--sh);
+}
+.tick{
+  width:22px;height:22px;flex:0 0 auto;border-radius:7px;border:1.5px solid var(--line);
+  background:var(--paper);font-size:13px;line-height:19px;color:transparent;
+}
+.tick.on{background:var(--bottiglia);border-color:var(--bottiglia);color:var(--paper-2)}
+.list-row.done .nm{text-decoration:line-through;color:var(--ink-soft)}
+.list-row .nm{flex:1;font-weight:500;word-break:break-word}
+.list-row .q{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.del{width:26px;height:26px;border-radius:8px;color:var(--ink-soft);font-size:15px;line-height:1}
+
+/* ---------- controlli generici ---------- */
+.bar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.field{
+  flex:1;min-width:130px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;
+  background:var(--paper-2);font-size:15px;
+}
+.btn{
+  padding:10px 15px;border-radius:11px;background:var(--bottiglia);color:var(--paper-2);
+  font-weight:600;font-size:14px;letter-spacing:-.01em;
+}
+.btn:active{opacity:.85}
+.btn.ghost{background:var(--paper-2);color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn.warn{background:var(--senape);color:#2A1D00}
+.empty{
+  border:1px dashed var(--line);border-radius:var(--r);padding:26px 18px;text-align:center;color:var(--ink-soft);
+  background:var(--paper-2);
+}
+.empty strong{display:block;font-family:var(--display);font-size:17px;color:var(--ink);margin-bottom:4px;font-weight:600}
+
+/* ---------- pannello ---------- */
+.scrim{position:fixed;inset:0;background:rgba(27,42,36,.42);z-index:50;display:none}
+.scrim.on{display:block}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--paper);
+  border-radius:20px 20px 0 0;border-top:1px solid var(--line);
+  max-height:86vh;display:none;flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.sheet.on{display:flex}
+@media(min-width:760px){
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%);width:520px;border-radius:18px;border:1px solid var(--line);max-height:80vh}
+}
+.sheet .sh{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.sheet .sh h3{font-family:var(--display);font-size:18px;margin:0;font-weight:600;flex:1;letter-spacing:-.01em}
+.sheet .sb{padding:14px 16px 20px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pick{
+  display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);
+}
+.pick:last-child{border-bottom:none}
+.pick .nm{flex:1;font-weight:500}
+.pick .av{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+.pick .qty{width:46px;text-align:center;padding:6px 2px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2);font-family:var(--mono);font-size:13px}
+.pick button.go{padding:7px 11px;border-radius:9px;background:var(--bottiglia);color:var(--paper-2);font-size:13px;font-weight:600}
+.pick.zero .nm{color:var(--ink-soft)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.filters button{
+  padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);
+}
+.filters button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hint{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.35}
+label.lb{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:12px 0 5px}
+.two{display:flex;gap:8px}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:70;
+  background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:13.5px;
+  opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.fab{
+  position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:40;
+  height:50px;padding:0 20px;border-radius:25px;background:var(--bottiglia);color:var(--paper-2);
+  font-weight:600;font-size:15px;box-shadow:0 8px 22px -10px rgba(27,42,36,.8);display:none;
+}
+.fab.on{display:block}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>La Dispensa</h1>
+    <span class="sub">pasti · frigo · spesa</span>
+  </div>
+  <nav>
+    <button data-tab="pasti" class="on">Settimana</button>
+    <button data-tab="dispensa">Dispensa</button>
+    <button data-tab="spesa">Spesa <span class="badge" id="badgeSpesa" style="display:none">0</span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- SETTIMANA -->
+  <section id="tab-pasti">
+    <div class="wrap weekbar">
+      <button class="arrow" id="wPrev" aria-label="Settimana precedente">‹</button>
+      <span class="lab" id="wLabel"></span>
+      <button class="arrow" id="wNext" aria-label="Settimana successiva">›</button>
+    </div>
+    <div class="wrap gtool" id="snackTool"><button class="chipbtn" id="snackBtn"></button></div>
+    <div class="wrap"><div class="seg" id="vSeg" style="margin-bottom:12px">
+      <button data-v="schede"><span class="t">Schede</span></button>
+      <button data-v="griglia"><span class="t">Griglia</span></button>
+    </div></div>
+    <div class="days" id="days"></div>
+    <div class="wrap" id="gridWrap" style="display:none"></div>
+    <div class="wrap" id="dayActions" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn ghost" id="toToday">Vai a oggi</button>
+      <button class="btn ghost" id="clearWeek">Svuota la settimana</button>
+    </div>
+  </section>
+
+  <!-- DISPENSA -->
+  <section id="tab-dispensa" style="display:none">
+    <div class="wrap">
+      <div class="bar">
+        <input class="field" id="pSearch" placeholder="Cerca nella dispensa">
+        <button class="btn" id="openNewItem">+ Alimento</button>
+      </div>
+      <div class="seg" id="pSeg"></div>
+      <div id="pantryBody"></div>
+    </div>
+  </section>
+
+  <!-- SPESA -->
+  <section id="tab-spesa" style="display:none">
+    <div class="wrap">
+      <div class="bar">
+        <input class="field" id="sName" placeholder="Cosa serve? es. yogurt greco">
+        <input class="field" id="sQty" style="flex:0 0 74px;min-width:0;text-align:center" placeholder="qtà" inputmode="decimal">
+        <button class="btn" id="sAdd">Aggiungi</button>
+      </div>
+      <div id="listBody"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px" id="listActions"></div>
+    </div>
+  </section>
+</main>
+
+<button class="fab" id="fab">+ Alimento</button>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet">
+  <div class="sh"><h3 id="sheetTitle"></h3><button class="del" id="sheetClose" aria-label="Chiudi">✕</button></div>
+  <div class="sb" id="sheetBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ costanti ============ */
+const CATS = [
+  {k:'proteine', label:'Proteine',          v:'var(--c-proteine)'},
+  {k:'carbo',    label:'Carbo',             v:'var(--c-carbo)'},
+  {k:'verdura',  label:'Verdure & frutta',  v:'var(--c-verdura)'},
+  {k:'spuntini', label:'Spuntini',          v:'var(--c-spuntini)'}
+];
+const catOf = k => CATS.find(c=>c.k===k) || {k:'spuntini',label:'Spuntini',v:'var(--c-spuntini)'};
+const MEALS = ['Colazione','Merenda','Pranzo','Merenda 1','Merenda 2','Cena'];
+const DAYS  = ['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+const LOCS  = ['Frigo','Freezer','Dispensa'];
+const KEY   = 'la-dispensa:v1';
+
+/* ============ archivio ============ */
+const store = {
+  async get(k){
+    if (window.storage) { try { const r = await window.storage.get(k); return r ? r.value : null; } catch(e){} }
+    try { return localStorage.getItem(k); } catch(e){ return null; }
+  },
+  async set(k,v){
+    if (window.storage) { try { await window.storage.set(k,v); return; } catch(e){} }
+    try { localStorage.setItem(k,v); } catch(e){}
+  }
+};
+let state = { pantry:[], weeks:{}, list:[] };
+let saveT = null;
+function save(){ state.view = view; state.snacks = showSnacks; clearTimeout(saveT); saveT = setTimeout(()=>store.set(KEY, JSON.stringify(state)), 250); }
+
+/* ============ utilità ============ */
+const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-3);
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => Math.round((Number(n)||0)*100)/100;
+const fmt = n => String(num(n)).replace('.',',');
+function mondayOf(d){ const x=new Date(d); const w=(x.getDay()+6)%7; x.setHours(0,0,0,0); x.setDate(x.getDate()-w); return x; }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function daysTo(dateStr){
+  if(!dateStr) return null;
+  const a=new Date(dateStr+'T00:00:00'), b=new Date(); b.setHours(0,0,0,0);
+  return Math.round((a-b)/86400000);
+}
+let toastT=null;
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),1900);
+}
+
+/* ============ stato vista ============ */
+let tab = 'pasti';
+let weekStart = mondayOf(new Date());
+let view = 'schede';
+let showSnacks = false;
+let pCat = 'tutte';
+let pQuery = '';
+
+function week(){
+  const k = iso(weekStart);
+  if(!state.weeks[k]){
+    state.weeks[k] = {};
+    for(let i=0;i<7;i++){ state.weeks[k][i] = {}; MEALS.forEach(m=>state.weeks[k][i][m]=[]); }
+  }
+  const w = state.weeks[k];
+  for(let i=0;i<7;i++){ w[i] = w[i]||{}; MEALS.forEach(m=>{ w[i][m] = w[i][m]||[]; }); }
+  return w;
+}
+
+/* ============ logica dispensa ============ */
+let starN = 0;
+function starSvg(kind, size){                     // stella intera o a metà
+  if(!kind) return '';
+  const id = 'st'+(++starN), gold = '#E8A317';
+  const d = 'M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5l-5.8 3.05 1.1-6.5-4.7-4.6 6.5-.95z';
+  const fill = kind==='half'
+    ? `<defs><linearGradient id="${id}"><stop offset="50%" stop-color="${gold}"/><stop offset="50%" stop-color="${gold}" stop-opacity="0"/></linearGradient></defs><path d="${d}" fill="url(#${id})"/>`
+    : `<path d="${d}" fill="${gold}"/>`;
+  return `<svg class="star" width="${size}" height="${size}" viewBox="0 0 24 24" role="img" aria-label="${kind==='half'?'Mezzo pasto libero':'Pasto libero'}">
+    ${fill}<path d="${d}" fill="none" stroke="${gold}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+}
+function getStar(d,m){ const s = week()[d].stars; return (s && s[m]) || ''; }
+function setStar(d,m,v){ const w = week(); w[d].stars = w[d].stars || {}; if(v) w[d].stars[m]=v; else delete w[d].stars[m]; }
+
+function pantryById(id){ return state.pantry.find(p=>p.id===id); }
+const isPorz = p => (p.unit||'porz').trim().toLowerCase().startsWith('porz');
+function stepOf(p){                       // quanto tolgono/aggiungono − e +
+  if(isPorz(p)) return 1;                 // una porzione intera
+  return num(p.std) > 0 ? num(p.std) : 1; // la porzione standard nell'unità dell'alimento
+}
+function stdLabel(p){                      // "1 porz = 150 g"
+  if(!num(p.std)) return '';
+  return isPorz(p) ? `porz da ${fmt(p.std)} ${esc(p.stdU||'g')}` : '';
+}
+function totLabel(p){                      // "= 450 g"
+  if(!isPorz(p) || !num(p.std) || !(p.qty>0)) return '';
+  return `${fmt(num(p.qty)*num(p.std))} ${esc(p.stdU||'g')}`;
+}
+let glassN = 0;
+function glass(p, color){                  // bicchiere che si svuota
+  const full = Math.max(num(p.full)||0, num(p.qty)||0, 1);
+  const r = Math.max(0, Math.min(1, num(p.qty)/full));
+  const top = 3, bot = 27, h = bot - top;
+  const y = top + h*(1-r);
+  const id = 'gl'+(++glassN);
+  return `<svg class="glass" width="21" height="30" viewBox="0 0 21 30" role="img" aria-label="Rimane circa il ${Math.round(r*100)}%">
+    <defs><clipPath id="${id}"><path d="M4 3 H17 L14.6 27 H6.4 Z"/></clipPath></defs>
+    <path d="M4 3 H17 L14.6 27 H6.4 Z" fill="#fff"/>
+    <rect x="0" y="${y.toFixed(1)}" width="21" height="${(bot-y+1).toFixed(1)}" fill="${color}" opacity=".38" clip-path="url(#${id})"/>
+    <rect x="0" y="${y.toFixed(1)}" width="21" height="1.6" fill="${color}" opacity=".9" clip-path="url(#${id})"/>
+    <path d="M4 3 H17 L14.6 27 H6.4 Z" fill="none" stroke="${color}" stroke-width="1.1" opacity=".65" stroke-linejoin="round"/>
+  </svg>`;
+}
+function consume(pid, q){ const p=pantryById(pid); if(!p) return; p.qty = Math.max(0, num(p.qty - q)); }
+function restore(pid, q){ const p=pantryById(pid); if(!p) return; p.qty = num(p.qty + q); p.full = Math.max(num(p.full)||0, p.qty); }
+
+/* ============ render: settimana ============ */
+function renderWeek(){
+  const label = document.getElementById('wLabel');
+  const end = addDays(weekStart,6);
+  const opt = {day:'numeric', month:'short'};
+  label.textContent = weekStart.toLocaleDateString('it-IT',opt) + ' — ' + end.toLocaleDateString('it-IT',opt);
+  const w = week();
+  const todayIso = iso(new Date());
+  const box = document.getElementById('days');
+  box.innerHTML = DAYS.map((dn,i)=>{
+    const date = addDays(weekStart,i);
+    const isToday = iso(date)===todayIso;
+    const meals = MEALS.map(m=>{
+      const entries = w[i][m]||[];
+      const chips = entries.length ? '<div class="chips">'+entries.map(e=>{
+        const c = catOf(e.cat);
+        return `<span class="chip"><i class="dot" style="background:${c.v}"></i><button class="cn" data-act="edit-entry" data-d="${i}" data-m="${esc(m)}" data-id="${e.id}">${esc(e.name)} <span class="q">${fmt(e.qty)}${e.unit?' '+esc(e.unit):''}</span></button><button class="x" data-act="rm-entry" data-d="${i}" data-m="${esc(m)}" data-id="${e.id}" aria-label="Togli ${esc(e.name)}">✕</button></span>`;
+      }).join('')+'</div>' : '<div class="empty-slot">niente ancora</div>';
+      const st = getStar(i,m);
+      return `<div class="meal${st?' free':''}">
+        <div class="mh"><span class="mn">${m}${st?' '+starSvg(st,13):''}</span>
+        <button class="add" data-act="add-food" data-d="${i}" data-m="${esc(m)}" aria-label="Aggiungi a ${m}">+</button></div>
+        ${chips}
+      </div>`;
+    }).join('');
+    return `<article class="day${isToday?' today':''}">
+      <div class="dh"><span class="name">${dn}</span><span class="date">${date.toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit'})}${isToday?' · oggi':''}</span></div>
+      <button class="dsport" data-act="sport" data-d="${i}">${(()=>{const s=sportOf(w[i].sport||'');return s?`${s.ic} ${s.label}${w[i].sportKm?' · '+fmt(w[i].sportKm)+' km':''}${w[i].sportSub?' · '+esc(w[i].sportSub):''}`:'+ attività fisica';})()}</button>
+      ${meals}
+    </article>`;
+  }).join('');
+}
+
+const SPORTS = [
+  {k:'pesi',      ic:'🏋️', short:'PESI',    label:'Sala pesi',
+   subs:['Lower body','Upper body','Total body']},
+  {k:'corsa',     ic:'🏃‍♀️', short:'CORSA',   label:'Corsa',
+   subs:['Lenta','Intervalli','Lunga']},
+  {k:'acquagym',  ic:'🤽‍♀️', short:'ACQUAG.', label:'Acquagym', subs:[]},
+  {k:'hydrobike', ic:'🚴‍♀️', short:'HYDRO',   label:'Hydrobike', subs:[]},
+  {k:'nuoto',     ic:'🏊‍♀️', short:'NUOTO',   label:'Nuoto libero', subs:[]},
+  {k:'corso',     ic:'🤸‍♀️', short:'CORSO',   label:'Corso in palestra',
+   subs:['Pilates','Yoga','Funzionale','Cycling']},
+  {k:'camminata', ic:'🚶‍♀️', short:'CAMMIN.', label:'Camminata',
+   subs:['Passo sostenuto','Lunga']},
+  {k:'riposo',    ic:'·',   short:'RIPOSO',  label:'Riposo', subs:[]}
+];
+const sportOf = k => SPORTS.find(x=>x.k===k);
+
+function subOptions(k, cur){
+  const sp = sportOf(k);
+  if(!sp || !sp.subs.length) return '<option value="">—</option>';
+  return '<option value="">Senza dettaglio</option>' +
+    sp.subs.map(x=>`<option value="${esc(x)}"${x===cur?' selected':''}>${esc(x)}</option>`).join('');
+}
+
+function sheetSport(d){
+  const w = week();
+  const cur = w[d].sport || '';
+  const curSub = w[d].sportSub || '';
+  openSheet(`${DAYS[d]} · attività`, `
+    <label class="lb">Attività</label>
+    <select class="field" id="spK" style="width:100%">
+      <option value="">Nessuna</option>
+      ${SPORTS.map(x=>`<option value="${x.k}"${x.k===cur?' selected':''}>${x.ic} ${x.label}</option>`).join('')}
+    </select>
+    <div id="spSubWrap" style="display:${(sportOf(cur)&&sportOf(cur).subs.length)?'block':'none'}">
+      <label class="lb">Tipo di seduta</label>
+      <select class="field" id="spS" style="width:100%">${subOptions(cur, curSub)}</select>
+    </div>
+    <div id="spKmWrap" style="display:${cur==='corsa'?'block':'none'}">
+      <label class="lb">Distanza</label>
+      <div class="two">
+        <input class="field" id="spKm" type="number" step="0.1" min="0" inputmode="decimal" value="${w[d].sportKm||''}" placeholder="es. 7,5">
+        <span class="unitbox">km</span>
+      </div>
+      <div class="kmquick">${[3,5,7,10,12,15,21].map(k=>`<button type="button" data-km="${k}">${k}</button>`).join('')}</div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:18px">
+      <button class="btn" data-act="set-sport" data-d="${d}" style="flex:1">Salva</button>
+      ${cur?`<button class="btn ghost" data-act="clear-sport" data-d="${d}">Togli</button>`:''}
+    </div>
+  `);
+  const kSel = document.getElementById('spK');
+  kSel.addEventListener('change', ()=>{
+    const sp = sportOf(kSel.value);
+    document.getElementById('spSubWrap').style.display = (sp && sp.subs.length) ? 'block' : 'none';
+    document.getElementById('spS').innerHTML = subOptions(kSel.value, '');
+    document.getElementById('spKmWrap').style.display = kSel.value==='corsa' ? 'block' : 'none';
+  });
+  document.querySelector('.kmquick').addEventListener('click', e=>{
+    const b = e.target.closest('button[data-km]'); if(!b) return;
+    document.getElementById('spKm').value = b.dataset.km;
+  });
+}
+
+const MEAL_SHORT = {'Colazione':'COLAZ','Merenda':'MER','Pranzo':'PRANZO','Merenda 1':'MER 1','Merenda 2':'MER 2','Cena':'CENA'};
+const MEALS_GRID = ['Colazione','Pranzo','Cena'];
+const MEALS_SNACK = ['Merenda','Merenda 1','Merenda 2'];
+const DAY_SHORT = ['LUN','MAR','MER','GIO','VEN','SAB','DOM'];
+
+function renderGrid(){
+  const w = week();
+  const todayIso = iso(new Date());
+
+  // testata: giorno · sport · pasti
+  let html = '<div class="gwrap"><div class="grow ghead"><div class="gc gcorner"></div><div class="gc gsporth">SPORT</div>';
+  MEALS_GRID.forEach(m=>{ html += `<div class="gc">${MEAL_SHORT[m]}</div>`; });
+  html += '</div>';
+
+  for(let i=0;i<7;i++){
+    const date = addDays(weekStart,i);
+    const td = iso(date)===todayIso ? ' td' : '';
+    html += `<div class="grow${td}">`;
+    html += `<div class="gdl${td}">${DAY_SHORT[i]}<span class="d">${date.getDate()}</span></div>`;
+
+    // colonna sport
+    const sp = sportOf(w[i].sport||'');
+    const scls = sp ? (sp.k==='riposo' ? ' rest' : ' has') : '';
+    const km = w[i].sportKm ? fmt(w[i].sportKm)+' km' : '';
+    const sub = [km, w[i].sportSub||''].filter(Boolean).join(' · ');
+    html += `<button class="gcell gsp${td}${scls}" data-act="sport" data-d="${i}" aria-label="Attività di ${DAYS[i]}">${
+      sp ? `<span class="ic">${sp.ic}</span><span class="lbl">${sp.short}</span>${sub?`<span class="sublbl">${esc(sub)}</span>`:''}` : '<span class="plus">+</span>'
+    }</button>`;
+
+    // colonne pasti
+    MEALS_GRID.forEach(m=>{
+      const entries = w[i][m]||[];
+      let inner;
+      if(!entries.length){ inner = '<span class="plus">+</span>'; }
+      else {
+        inner = entries.slice(0,3).map(e=>{
+          const p = e.pantryId ? pantryById(e.pantryId) : null;
+          const frz = p && p.loc==='Freezer' ? ' frz' : '';
+          return `<span class="gi${frz}" style="color:${catOf(e.cat).v}" title="${esc(e.name)}">${esc(e.name)}</span>`;
+        }).join('');
+        if(entries.length>3) inner += `<span class="more">+${entries.length-3}</span>`;
+      }
+      const st = getStar(i,m);
+      html += `<button class="gcell${td}${st?' free':''}" data-act="add-food" data-d="${i}" data-m="${esc(m)}" aria-label="${m} di ${DAYS[i]}">${st?`<span class="gstar">${starSvg(st,12)}</span>`:''}${inner}</button>`;
+    });
+    html += '</div>';
+
+    if(showSnacks){
+      const mini = (m)=>{
+        const entries = w[i][m]||[];
+        const st2 = getStar(i,m);
+        const txt = entries.length
+          ? entries.map(e=>`<span class="gi" style="color:${catOf(e.cat).v}">${esc(e.name)}</span>`).join('<span class="sep">·</span>')
+          : `<span class="slbl">${MEAL_SHORT[m]}</span>`;
+        return `<button class="gsn${st2?' free':''}" data-act="add-food" data-d="${i}" data-m="${esc(m)}" aria-label="${m} di ${DAYS[i]}">${st2?starSvg(st2,8):''}${txt}</button>`;
+      };
+      html += `<div class="grow gsnack${td}"><div class="gsl gsl-day"></div><div class="gsl gsl-sport"></div>`
+            + mini('Merenda')
+            + mini('Merenda 1')
+            + `<div class="gsn empty"></div>`
+            + `</div>`;
+    }
+  }
+
+  html += '</div><div class="glegend">' +
+    CATS.map(c=>`<span><i style="background:${c.v}"></i>${c.label}</span>`).join('') +
+    '<span style="color:var(--gelo)">❄ dal freezer</span></div>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+    '<button class="btn ghost" id="clearWeek2">Svuota la settimana</button></div>';
+  document.getElementById('gridWrap').innerHTML = html;
+  const cw = document.getElementById('clearWeek2');
+  if(cw) cw.onclick = clearWeek;
+
+}
+
+function renderView(){
+  const grid = view==='griglia';
+  document.getElementById('days').style.display = grid ? 'none' : '';
+  document.getElementById('gridWrap').style.display = grid ? '' : 'none';
+  document.getElementById('dayActions').style.display = grid ? 'none' : '';
+  document.querySelectorAll('#vSeg button').forEach(b=>{
+    const on = b.dataset.v===view;
+    b.classList.toggle('on', on);
+    b.style.background = on ? 'var(--ink)' : '';
+  });
+  const sb = document.getElementById('snackBtn');
+  sb.textContent = showSnacks ? '🍎 Merende ▴' : '🍎 Merende ▾';
+  sb.classList.toggle('on', showSnacks);
+  document.getElementById('snackTool').style.display = grid ? 'flex' : 'none';
+  if(grid) renderGrid(); else { renderWeek(); scrollToToday(false); }
+}
+
+function scrollToToday(smooth){
+  const t = document.querySelector('.day.today');
+  if(t) t.scrollIntoView({behavior: smooth?'smooth':'auto', inline:'center', block:'nearest'});
+}
+
+/* ============ render: dispensa ============ */
+const LOC_ICON = {'Frigo':'🧊','Freezer':'❄️','Dispensa':'🫙'};
+const LOC_LABEL = {'Frigo':'In frigo','Freezer':'Nel freezer','Dispensa':'In credenza'};
+function renderFilters(){
+  const segs = [{k:'tutte', t:'Tutte', v:'var(--ink)', n:state.pantry.length}]
+    .concat(CATS.map(c=>({k:c.k, t:c.label, v:c.v, n:state.pantry.filter(p=>p.cat===c.k).length})));
+  document.getElementById('pSeg').innerHTML = segs.map(s=>
+    `<button data-f="${s.k}" class="${pCat===s.k?'on':''}" style="${pCat===s.k?'background:'+s.v:''}">
+      <span class="t">${s.t}</span><span class="n">${s.n}</span></button>`).join('');
+}
+function itemRow(p){
+  const c = catOf(p.cat);
+  const frz = p.loc==='Freezer';
+  const d = daysTo(p.exp);
+  const expTxt = p.exp ? (d<0 ? '⚠ scaduto' : d===0 ? '⚠ scade oggi' : d===1 ? '⚠ scade domani' : 'scade tra '+d+' gg') : '';
+  const expCls = (d!==null && d<=2) ? 'exp' : '';
+  const qty = p.qty>0
+    ? `<b style="color:${frz?'var(--gelo)':c.v}">${fmt(p.qty)}</b><span>${esc(p.unit||'porz')}</span>`
+    : `<b>esaurito</b>`;
+  const sub = [stdLabel(p), totLabel(p)&&('= '+totLabel(p)), expTxt].filter(Boolean);
+  const metaHtml = sub.length
+    ? `<div class="meta">${sub.map(t=>t===expTxt?`<span class="${expCls}">${t}</span>`:t).join(' · ')}</div>` : '';
+  return `<div class="item${p.qty>0?'':' out'}${frz?' frz':''}" style="border-left-color:${c.v}">
+    ${isPorz(p)?glass(p, frz?'#3E7A99':c.v):''}
+    <div class="txt">
+      <button class="nm" data-act="edit-item" data-id="${p.id}">${esc(p.name)}</button>
+      ${metaHtml}
+    </div>
+    <div class="qbox">${qty}</div>
+    <button class="step" data-act="dec" data-id="${p.id}" aria-label="Togli una porzione di ${esc(p.name)}">−</button>
+    <button class="step" data-act="inc" data-id="${p.id}" aria-label="Aggiungi una porzione di ${esc(p.name)}">+</button>
+    <button class="cart${p.inList?' on':''}" data-act="toList" data-id="${p.id}" aria-label="${p.inList?'Togli dalla spesa':'Metti in spesa'}" title="${p.inList?'Togli dalla spesa':'Metti in spesa'}">🛒</button>
+  </div>`;
+}
+function renderPantry(){
+  renderFilters();
+  const body = document.getElementById('pantryBody');
+  const q = pQuery.trim().toLowerCase();
+  const cats = pCat==='tutte' ? CATS : CATS.filter(c=>c.k===pCat);
+  const order = (a,b) => (a.qty>0?0:1)-(b.qty>0?0:1) || a.name.localeCompare(b.name);
+  let html = '', shown = 0;
+
+  cats.forEach(c=>{
+    const items = state.pantry.filter(p=>p.cat===c.k && (!q || p.name.toLowerCase().includes(q)));
+    if(!items.length) return;
+    shown += items.length;
+    html += `<div class="section-h"><i class="tag" style="background:${c.v}"></i><h2>${c.label}</h2>
+      <span class="count">${items.length}</span></div>`;
+    if(c.k==='verdura'){
+      // frutta e verdura su due colonne
+      const col = (kind, label) => {
+        const list = items.filter(p=>((p.sub)||'verdura')===kind);
+        let h = `<div class="subcol"><div class="subcol-h">${label} <span class="n">${list.length}</span></div>`;
+        if(!list.length) h += '<div class="subcol-empty">—</div>';
+        LOCS.forEach(l=>{
+          const sub = list.filter(p=>(p.loc||'Frigo')===l).sort(order);
+          if(!sub.length) return;
+          h += `<div class="loc-h${l==='Freezer'?' frz':''}">${LOC_ICON[l]} <span class="n">${sub.length}</span></div>
+                <div class="gridcol">${sub.map(itemRow).join('')}</div>`;
+        });
+        return h + '</div>';
+      };
+      html += `<div class="twocol">${col('frutta','🍎 Frutta')}${col('verdura','🥬 Verdura')}</div>`;
+    } else {
+      LOCS.forEach(l=>{
+        const sub = items.filter(p=>(p.loc||'Frigo')===l).sort(order);
+        if(!sub.length) return;
+        html += `<div class="loc-h${l==='Freezer'?' frz':''}">${LOC_ICON[l]} ${LOC_LABEL[l]} <span class="n">${sub.length}</span></div>
+          <div class="grid">${sub.map(itemRow).join('')}</div>`;
+      });
+    }
+  });
+
+  if(!shown){
+    if(q)                 html = `<div class="empty"><strong>Nessun risultato</strong>Prova con un altro nome${pCat!=='tutte'?' o guarda in un’altra categoria':''}.</div>`;
+    else if(pCat!=='tutte')html = `<div class="empty"><strong>Niente in questa categoria</strong>Tocca “+ Alimento” per aggiungerlo.</div>`;
+    else                  html = `<div class="empty"><strong>La dispensa è vuota</strong>Aggiungi cosa hai in frigo, in freezer e in credenza: da qui i pasti della settimana attingono in automatico.</div>`;
+  }
+  body.innerHTML = html;
+}
+
+/* ============ render: spesa ============ */
+function renderList(){
+  const body = document.getElementById('listBody');
+  const acts = document.getElementById('listActions');
+  const badge = document.getElementById('badgeSpesa');
+  const open = state.list.filter(i=>!i.done).length;
+  badge.textContent = open; badge.style.display = state.list.length ? 'inline-block' : 'none';
+
+  if(!state.list.length){
+    body.innerHTML = `<div class="empty"><strong>Lista vuota</strong>Scrivi qui sopra cosa ti serve, oppure tocca “in spesa” su un alimento della dispensa.</div>`;
+    acts.innerHTML=''; return;
+  }
+  let html='';
+  CATS.concat([{k:'altro',label:'Altro',v:'var(--ink-soft)'}]).forEach(c=>{
+    const items = state.list.filter(i=>(i.cat||'altro')===c.k);
+    if(!items.length) return;
+    html += `<div class="section-h"><i class="tag" style="background:${c.v}"></i><h2>${c.label}</h2><span class="count">${items.length}</span></div>`;
+    html += items.map(i=>`<div class="list-row${i.done?' done':''}">
+      <button class="tick${i.done?' on':''}" data-act="tick" data-id="${i.id}" aria-label="Segna ${esc(i.name)}">✓</button>
+      <span class="nm">${esc(i.name)}</span>
+      <span class="q">${fmt(i.qty)}${i.unit?' '+esc(i.unit):''}</span>
+      <button class="del" data-act="rm-list" data-id="${i.id}" aria-label="Elimina ${esc(i.name)}">✕</button>
+    </div>`).join('');
+  });
+  body.innerHTML = html;
+  const done = state.list.filter(i=>i.done).length;
+  acts.innerHTML = `${done?`<button class="btn" data-act="stock">Riponi in dispensa (${done})</button>`:''}
+    ${done?`<button class="btn ghost" data-act="clear-done">Togli i spuntati</button>`:''}`;
+}
+
+/* ============ pannello ============ */
+function openSheet(title, html){
+  document.getElementById('sheetTitle').textContent = title;
+  document.getElementById('sheetBody').innerHTML = html;
+  document.getElementById('sheet').classList.add('on');
+  document.getElementById('scrim').classList.add('on');
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.remove('on');
+  document.getElementById('scrim').classList.remove('on');
+}
+
+/* --- pannello: scegli cibo per un pasto --- */
+let pickCtx = null;
+function sheetPick(d,m){
+  pickCtx = {d,m};
+  const rows = state.pantry.slice().sort((a,b)=>(b.qty>0)-(a.qty>0) || a.name.localeCompare(b.name));
+  const list = rows.length ? rows.map(p=>{
+    const c=catOf(p.cat);
+    return `<div class="pick${p.qty>0?'':' zero'}" data-pk="${p.id}" data-name="${esc(p.name).toLowerCase()}">
+      <i class="pip" style="background:${c.v}"></i>
+      <span class="nm">${esc(p.name)}${p.loc==='Freezer'?' <span style="color:var(--gelo);font-size:12px">❄️</span>':''}</span>
+      <span class="av">${p.qty>0?fmt(p.qty)+(p.unit?' '+esc(p.unit):''):'esaurito'}${(isPorz(p)&&num(p.std))?` <em style="font-style:normal;opacity:.7">(${fmt(p.std)} ${esc(p.stdU||'g')}/porz)</em>`:''}</span>
+      <input class="qty" type="number" step="${isPorz(p)?'0.5':(num(p.std)||1)}" min="0" value="${fmt(stepOf(p))}" inputmode="decimal" aria-label="Quantità">
+      <button class="go" data-act="pick" data-id="${p.id}">Metti</button>
+    </div>`;
+  }).join('') : `<div class="empty" style="margin-top:12px"><strong>Dispensa vuota</strong>Aggiungi prima qualcosa in dispensa, oppure scrivi una voce libera qui sopra.</div>`;
+  const cur = week()[d][m]||[];
+  const curHtml = cur.length ? `<label class="lb">Già in questo pasto</label><div class="chips" style="margin-bottom:4px">${
+    cur.map(e=>`<span class="chip"><i class="dot" style="background:${catOf(e.cat).v}"></i><button class="cn" data-act="edit-entry" data-d="${d}" data-m="${esc(m)}" data-id="${e.id}">${esc(e.name)} <span class="q">${fmt(e.qty)}${e.unit?' '+esc(e.unit):''}</span> ✎</button><button class="x" data-act="rm-entry" data-d="${d}" data-m="${esc(m)}" data-id="${e.id}" aria-label="Togli ${esc(e.name)}">✕</button></span>`).join('')
+  }</div>` : '';
+  const st = getStar(d,m);
+  const starRow = `<div class="starpick">
+      <button data-act="set-star" data-d="${d}" data-m="${esc(m)}" data-s="" class="${!st?'on':''}">Normale</button>
+      <button data-act="set-star" data-d="${d}" data-m="${esc(m)}" data-s="half" class="${st==='half'?'on':''}">${starSvg('half',15)} Mezzo libero</button>
+      <button data-act="set-star" data-d="${d}" data-m="${esc(m)}" data-s="full" class="${st==='full'?'on':''}">${starSvg('full',15)} Pasto libero</button>
+    </div>`;
+  openSheet(`${DAYS[d]} · ${m}`, `
+    ${starRow}
+    ${curHtml}
+    <div class="two">
+      <input class="field" id="freeName" placeholder="Voce libera (non scala nulla)">
+      <button class="btn" data-act="free">Metti</button>
+    </div>
+    <label class="lb">Dalla dispensa</label>
+    <input class="field" id="pickSearch" placeholder="Cerca" style="width:100%;margin-bottom:6px">
+    <div id="pickList">${list}</div>
+  `);
+  const s = document.getElementById('pickSearch');
+  s.addEventListener('input', ()=>{
+    const q = s.value.trim().toLowerCase();
+    document.querySelectorAll('#pickList .pick').forEach(el=>{
+      el.style.display = !q || el.dataset.name.includes(q) ? '' : 'none';
+    });
+  });
+}
+
+/* --- pannello: nuovo / modifica alimento --- */
+function sheetEntry(d,m,id){
+  const e = (week()[d][m]||[]).find(x=>x.id===id); if(!e) return;
+  const p = e.pantryId ? pantryById(e.pantryId) : null;
+  const disp = p ? num(p.qty + e.qty) : null;          // quanto sarebbe disponibile rimettendo questa voce
+  openSheet(`Modifica · ${DAYS[d]} ${m}`, `
+    <label class="lb">Nome</label>
+    <input class="field" id="eName" style="width:100%" value="${esc(e.name)}">
+    <div class="two" style="margin-top:4px">
+      <div style="flex:1"><label class="lb">Quantità${e.unit?' ('+esc(e.unit)+')':''}</label>
+        <input class="field" id="eQty" type="number" step="0.5" min="0" inputmode="decimal" value="${e.qty}"></div>
+      <div style="flex:1"><label class="lb">Categoria</label>
+        <select class="field" id="eCat">${CATS.map(c=>`<option value="${c.k}"${c.k===e.cat?' selected':''}>${c.label}</option>`).join('')}</select></div>
+    </div>
+    ${p?`<div class="hint">Collegato a ${esc(p.name)} in dispensa · disponibili ${fmt(disp)} ${esc(p.unit||'porz')} contando questa voce${(isPorz(p)&&num(p.std))?` (porz da ${fmt(p.std)} ${esc(p.stdU||'g')})`:''}</div>`
+        :'<div class="hint">Voce libera: non è collegata alla dispensa.</div>'}
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <button class="btn" data-act="save-entry" data-d="${d}" data-m="${esc(m)}" data-id="${id}" style="flex:1">Salva</button>
+      <button class="btn ghost" data-act="rm-entry" data-d="${d}" data-m="${esc(m)}" data-id="${id}">Togli</button>
+    </div>
+  `);
+}
+
+function sheetItem(id){
+  const p = id ? pantryById(id) : null;
+  openSheet(p?'Modifica alimento':'Nuovo alimento', `
+    <label class="lb">Nome</label>
+    <input class="field" id="iName" style="width:100%" value="${p?esc(p.name):''}" placeholder="es. petto di pollo">
+    <label class="lb">Categoria</label>
+    <div class="filters" id="iCat">${CATS.map(c=>`<button data-c="${c.k}" class="${(p?p.cat:'proteine')===c.k?'on':''}">${c.label}</button>`).join('')}</div>
+    <div id="iSubWrap" style="display:none">
+      <label class="lb">Tipo</label>
+      <div class="filters" id="iSub">${[['frutta','🍎 Frutta'],['verdura','🥬 Verdura']].map(([k,l])=>`<button data-s="${k}" class="${((p&&p.sub)||'verdura')===k?'on':''}">${l}</button>`).join('')}</div>
+    </div>
+    <label class="lb">Dove sta</label>
+    <div class="filters" id="iLoc">${LOCS.map(l=>`<button data-l="${l}" class="${(p?p.loc:'Frigo')===l?'on':''}">${LOC_ICON[l]} ${l}</button>`).join('')}</div>
+    <div class="two">
+      <div style="flex:1"><label class="lb">Quantità</label><input class="field" id="iQty" type="number" step="0.5" min="0" inputmode="decimal" value="${p?p.qty:1}"></div>
+      <div style="flex:1"><label class="lb">Unità</label><input class="field" id="iUnit" value="${p?esc(p.unit||''):'porz'}" placeholder="porz, g, pz"></div>
+    </div>
+    <label class="lb">Porzione standard</label>
+    <div class="two">
+      <input class="field" id="iStd" type="number" step="1" min="0" inputmode="decimal" value="${p&&p.std?p.std:''}" placeholder="es. 150">
+      <input class="field" id="iStdU" value="${p?esc(p.stdU||'g'):'g'}" placeholder="g" style="flex:0 0 78px;text-align:center">
+    </div>
+    <div class="hint" id="stdHint"></div>
+    <label class="lb">Scadenza (facoltativa)</label>
+    <input class="field" id="iExp" type="date" style="width:100%" value="${p&&p.exp?p.exp:''}">
+    <div style="display:flex;gap:8px;margin-top:18px">
+      <button class="btn" data-act="save-item" data-id="${p?p.id:''}" style="flex:1">Salva</button>
+      ${p?`<button class="btn ghost" data-act="del-item" data-id="${p.id}">Elimina</button>`:''}
+    </div>
+  `);
+  document.getElementById('iCat').addEventListener('click', e=>{
+    const b=e.target.closest('button[data-c]'); if(!b) return;
+    document.querySelectorAll('#iCat button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  });
+  const subWrap = document.getElementById('iSubWrap');
+  const syncSub = ()=>{ subWrap.style.display = document.querySelector('#iCat button.on').dataset.c==='verdura' ? '' : 'none'; };
+  document.getElementById('iCat').addEventListener('click', ()=>setTimeout(syncSub,0));
+  syncSub();
+  document.getElementById('iSub').addEventListener('click', e=>{
+    const b=e.target.closest('button[data-s]'); if(!b) return;
+    document.querySelectorAll('#iSub button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  });
+  document.getElementById('iLoc').addEventListener('click', e=>{
+    const b=e.target.closest('button[data-l]'); if(!b) return;
+    document.querySelectorAll('#iLoc button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  });
+  const hint = document.getElementById('stdHint');
+  const upd = ()=>{
+    const u = document.getElementById('iUnit').value.trim().toLowerCase();
+    const st = num(document.getElementById('iStd').value);
+    const su = document.getElementById('iStdU').value.trim() || 'g';
+    hint.textContent = u.startsWith('porz')
+      ? (st ? `1 porzione = ${fmt(st)} ${su} · il tasto − toglie una porzione intera`
+            : 'Quanto pesa una porzione: serve per scalare la quantità giusta')
+      : (st ? `Il tasto − toglierà ${fmt(st)} ${u||su} alla volta` : 'Se lo lasci vuoto, − e + spostano di 1');
+  };
+  ['iUnit','iStd','iStdU'].forEach(k=>document.getElementById(k).addEventListener('input',upd));
+  upd();
+  setTimeout(()=>document.getElementById('iName').focus(),80);
+}
+
+/* ============ azioni ============ */
+function addToMeal(d,m,entry){
+  week()[d][m].push(entry);
+  save(); renderView(); renderPantry();
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]');
+  if(!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+
+  if(act==='add-food'){ sheetPick(Number(b.dataset.d), b.dataset.m); }
+
+  else if(act==='edit-entry'){ sheetEntry(Number(b.dataset.d), b.dataset.m, id); }
+
+  else if(act==='save-entry'){
+    const d = Number(b.dataset.d), m = b.dataset.m;
+    const e = (week()[d][m]||[]).find(x=>x.id===id); if(!e) return;
+    const name = document.getElementById('eName').value.trim() || e.name;
+    let q = num(document.getElementById('eQty').value);
+    const cat = document.getElementById('eCat').value;
+    if(!(q>0)){ toast('Metti una quantità maggiore di zero'); return; }
+    if(e.pantryId){
+      const p = pantryById(e.pantryId);
+      if(p){
+        const disp = num(p.qty + e.qty);               // rimetto la vecchia quantità e riscalo la nuova
+        if(q > disp && !confirm(`In dispensa ci sarebbero ${fmt(disp)} ${p.unit||''} di ${p.name}. Salvo comunque? La quantità andrà a zero.`)) return;
+        p.qty = Math.max(0, num(disp - q));
+        p.full = Math.max(num(p.full)||0, p.qty);
+      }
+    }
+    Object.assign(e, {name, qty:q, cat});
+    save(); renderView(); renderPantry(); closeSheet(); toast('Voce aggiornata');
+  }
+
+  else if(act==='sport'){ sheetSport(Number(b.dataset.d)); }
+
+  else if(act==='set-star'){
+    const d = Number(b.dataset.d), m = b.dataset.m;
+    setStar(d, m, b.dataset.s);
+    save(); renderView(); sheetPick(d,m);
+  }
+
+  else if(act==='set-sport'){
+    const d = Number(b.dataset.d), w = week();
+    const k = document.getElementById('spK').value;
+    const sp = sportOf(k);
+    w[d].sport = k;
+    w[d].sportSub = (sp && sp.subs.length) ? document.getElementById('spS').value : '';
+    w[d].sportKm = (k==='corsa') ? (num(document.getElementById('spKm').value) || '') : '';
+    save(); renderView(); closeSheet();
+  }
+
+  else if(act==='clear-sport'){
+    const d = Number(b.dataset.d), w = week();
+    w[d].sport = ''; w[d].sportSub = ''; w[d].sportKm = '';
+    save(); renderView(); closeSheet();
+  }
+
+  else if(act==='rm-entry'){
+    const d=Number(b.dataset.d), m=b.dataset.m, w=week();
+    const idx = w[d][m].findIndex(x=>x.id===id);
+    if(idx>-1){ const e0=w[d][m][idx]; if(e0.pantryId) restore(e0.pantryId, e0.qty); w[d][m].splice(idx,1); save(); renderView(); renderPantry();
+      if(document.getElementById('sheet').classList.contains('on')){ if(b.closest('.sb') && document.getElementById('eName')) closeSheet(); else sheetPick(d,m); } }
+  }
+
+  else if(act==='pick'){
+    const p = pantryById(id); if(!p) return;
+    const qEl = b.parentElement.querySelector('.qty');
+    let q = num(qEl.value); if(!(q>0)) q = 1;
+    if(q > p.qty){
+      if(!confirm(`In dispensa ci sono ${fmt(p.qty)} ${p.unit||''} di ${p.name}. Lo metto lo stesso? La quantità andrà a zero.`)) return;
+    }
+    consume(p.id, q);
+    addToMeal(pickCtx.d, pickCtx.m, {id:uid(), name:p.name, qty:q, unit:p.unit||'', cat:p.cat, pantryId:p.id});
+    if(pantryById(p.id).qty===0 && !p.inList){ p.inList=true; state.list.push({id:uid(), name:p.name, qty:1, unit:p.unit||'', cat:p.cat, pantryId:p.id, done:false}); renderList(); toast(`${p.name} finito → aggiunto alla spesa`); }
+    else toast(`${p.name} · ${fmt(q)} ${p.unit||''} → ${pickCtx.m}`);
+    closeSheet();
+  }
+
+  else if(act==='free'){
+    const el = document.getElementById('freeName');
+    const n = el.value.trim(); if(!n){ el.focus(); return; }
+    addToMeal(pickCtx.d, pickCtx.m, {id:uid(), name:n, qty:1, unit:'', cat:'spuntini', pantryId:null});
+    closeSheet();
+  }
+
+  else if(act==='edit-item'){ sheetItem(id); }
+
+  else if(act==='save-item'){
+    const name = document.getElementById('iName').value.trim();
+    if(!name){ document.getElementById('iName').focus(); return; }
+    const cat = document.querySelector('#iCat button.on').dataset.c;
+    const loc = document.querySelector('#iLoc button.on').dataset.l;
+    const qty = num(document.getElementById('iQty').value);
+    const unit = document.getElementById('iUnit').value.trim();
+    const exp = document.getElementById('iExp').value;
+    const sub = (document.querySelector('#iSub button.on')||{dataset:{s:'verdura'}}).dataset.s;
+    const std = num(document.getElementById('iStd').value) || 0;
+    const stdU = document.getElementById('iStdU').value.trim() || 'g';
+    if(id){ const it = pantryById(id); Object.assign(it, {name,cat,loc,qty,unit,exp,std,stdU,sub}); it.full = Math.max(it.full||0, qty); }
+    else { state.pantry.push({id:uid(), name, cat, loc, qty, unit, exp, std, stdU, sub, full:qty, inList:false}); }
+    save(); renderPantry(); renderView(); closeSheet(); toast(id?'Alimento aggiornato':'Aggiunto in dispensa');
+  }
+
+  else if(act==='del-item'){
+    const p = pantryById(id); if(!p) return;
+    if(!confirm(`Elimino ${p.name} dalla dispensa? Resta nei pasti già pianificati.`)) return;
+    state.pantry = state.pantry.filter(x=>x.id!==id);
+    save(); renderPantry(); closeSheet();
+  }
+
+  else if(act==='inc' || act==='dec'){
+    const p = pantryById(id); if(!p) return;
+    const st = stepOf(p);
+    p.qty = Math.max(0, num(p.qty + (act==='inc'? st : -st)));
+    p.full = Math.max(num(p.full)||0, p.qty);
+    save(); renderPantry();
+  }
+
+  else if(act==='toList'){
+    const p = pantryById(id); if(!p) return;
+    if(p.inList){
+      p.inList = false;
+      state.list = state.list.filter(i=>i.pantryId!==p.id);
+      toast(`${p.name} tolto dalla spesa`);
+    } else {
+      p.inList = true;
+      state.list.push({id:uid(), name:p.name, qty:1, unit:p.unit||'', cat:p.cat, pantryId:p.id, done:false});
+      toast(`${p.name} → lista della spesa`);
+    }
+    save(); renderPantry(); renderList();
+  }
+
+  else if(act==='tick'){
+    const i = state.list.find(x=>x.id===id); if(!i) return;
+    i.done = !i.done; save(); renderList();
+  }
+
+  else if(act==='rm-list'){
+    const i = state.list.find(x=>x.id===id);
+    if(i && i.pantryId){ const p=pantryById(i.pantryId); if(p) p.inList=false; }
+    state.list = state.list.filter(x=>x.id!==id);
+    save(); renderList(); renderPantry();
+  }
+
+  else if(act==='stock'){
+    const done = state.list.filter(i=>i.done);
+    done.forEach(i=>{
+      const p = i.pantryId ? pantryById(i.pantryId) : state.pantry.find(x=>x.name.toLowerCase()===i.name.toLowerCase());
+      if(p){ p.qty = num(p.qty + (i.qty||1)); p.full = Math.max(num(p.full)||0, p.qty); p.inList = false; }
+      else state.pantry.push({id:uid(), name:i.name, cat:i.cat||'spuntini', loc:'Frigo', qty:i.qty||1, unit:i.unit||'porz', exp:'', inList:false});
+    });
+    state.list = state.list.filter(i=>!i.done);
+    save(); renderList(); renderPantry(); toast(`${done.length} ${done.length===1?'alimento riposto':'alimenti riposti'} in dispensa`);
+  }
+
+  else if(act==='clear-done'){
+    state.list.filter(i=>i.done && i.pantryId).forEach(i=>{ const p=pantryById(i.pantryId); if(p) p.inList=false; });
+    state.list = state.list.filter(i=>!i.done);
+    save(); renderList(); renderPantry();
+  }
+});
+
+/* ============ navigazione e input ============ */
+document.querySelector('nav').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-tab]'); if(!b) return;
+  tab = b.dataset.tab;
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on', x===b));
+  ['pasti','dispensa','spesa'].forEach(t=>document.getElementById('tab-'+t).style.display = t===tab?'':'none');
+  document.getElementById('fab').classList.toggle('on', tab==='dispensa');
+  window.scrollTo(0,0);
+  if(tab==='pasti' && view==='schede') scrollToToday(false);
+});
+document.getElementById('snackBtn').onclick = ()=>{ showSnacks = !showSnacks; save(); renderView(); };
+document.getElementById('vSeg').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-v]'); if(!b) return;
+  view = b.dataset.v; save(); renderView(); window.scrollTo(0,0);
+});
+document.getElementById('wPrev').onclick = ()=>{ weekStart = addDays(weekStart,-7); renderView(); };
+document.getElementById('wNext').onclick = ()=>{ weekStart = addDays(weekStart,7);  renderView(); };
+document.getElementById('toToday').onclick = ()=>{ weekStart = mondayOf(new Date()); renderView(); if(view==='schede') scrollToToday(true); };
+function clearWeek(){
+  if(!confirm('Svuoto tutti i pasti di questa settimana? Le quantità tornano in dispensa.')) return;
+  const w = week();
+  for(let i=0;i<7;i++) MEALS.forEach(m=>{ w[i][m].forEach(e=>{ if(e.pantryId) restore(e.pantryId, e.qty); }); w[i][m]=[]; });
+  save(); renderView(); renderPantry();
+}
+document.getElementById('clearWeek').onclick = clearWeek;
+document.getElementById('pSearch').addEventListener('input', e=>{ pQuery = e.target.value; renderPantry(); });
+document.getElementById('pSeg').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-f]'); if(!b) return;
+  pCat = b.dataset.f; renderPantry();
+});
+document.getElementById('openNewItem').onclick = ()=>sheetItem(null);
+document.getElementById('fab').onclick = ()=>sheetItem(null);
+document.getElementById('sheetClose').onclick = closeSheet;
+document.getElementById('scrim').onclick = closeSheet;
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSheet(); });
+
+function addToList(){
+  const n = document.getElementById('sName'), q = document.getElementById('sQty');
+  const name = n.value.trim(); if(!name){ n.focus(); return; }
+  const match = state.pantry.find(p=>p.name.toLowerCase()===name.toLowerCase());
+  state.list.push({id:uid(), name, qty:num(q.value)||1, unit: match?match.unit:'', cat: match?match.cat:'altro', pantryId: match?match.id:null, done:false});
+  if(match) match.inList = true;
+  n.value=''; q.value=''; n.focus();
+  save(); renderList(); renderPantry();
+}
+document.getElementById('sAdd').onclick = addToList;
+document.getElementById('sName').addEventListener('keydown', e=>{ if(e.key==='Enter') addToList(); });
+document.getElementById('sQty').addEventListener('keydown', e=>{ if(e.key==='Enter') addToList(); });
+
+/* ============ avvio ============ */
+(async function init(){
+  const raw = await store.get(KEY);
+  if(raw){ try{ const p = JSON.parse(raw); state = {pantry:p.pantry||[], weeks:p.weeks||{}, list:p.list||[], view:p.view||'schede', snacks:!!p.snacks};
+      view = state.view; showSnacks = !!p.snacks; }catch(e){} }
+  renderView(); renderPantry(); renderList();
+})();
+</script>
+</body>
+</html>
